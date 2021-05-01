@@ -11,7 +11,7 @@ If the string type is created on the Go side, it will be returned as *C.char, an
 ### If you want to use a string directly
 Convert *C.char in C package C.GoString
 ```go
-func chatTostring(a *C.char) {
+func charTostring(a *C.char) {
     aa := C.GoString(a)
 }
 ```
