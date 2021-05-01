@@ -1,0 +1,17 @@
+# convert tips
+
+## boolean, integer
+The bool and numeric types are the same in Go, C, and Nim, so no conversion is needed.
+
+## string
+If the string type is created on the Go side, it will be returned as *C.char, and if it is created on the Nim side, the Go side can return it as string type.
+
+## types
+Proprietary types return pointers and restore them in the getter
+
+```go
+Type      = TypeName | TypeLit | "(" Type ")" .
+TypeName  = identifier | QualifiedIdent .
+TypeLit   = ArrayType | StructType | PointerType | FunctionType | InterfaceType |
+	    SliceType | MapType | ChannelType .
+```
